@@ -1,0 +1,13 @@
+{
+  "name": "legacybridge",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Compatibility gateway for modern services on legacy iOS clients",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
