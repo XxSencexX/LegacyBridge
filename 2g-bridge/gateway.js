@@ -22,16 +22,16 @@ function page() {
 
 function cleanHtml(html, baseUrl) {
   return html
-    .replace(/<!--[\\s\\S]*?-->/g, '')
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, '')
-    .replace(/<link\\b[^>]*>/gi, '')
-    .replace(/<img\\b[^>]*>/gi, '<p>[image removed]</p>')
-    .replace(/<video\\b[^>]*>[\\s\\S]*?<\\/video>/gi, '<p>[video removed]</p>')
-    .replace(/<audio\\b[^>]*>[\\s\\S]*?<\\/audio>/gi, '<p>[audio removed]</p>')
-    .replace(/\\s(?:src|srcset|poster)=("[^"]*"|'[^']*')/gi, '')
-    .replace(/<base\\b[^>]*>/gi, '')
-    .replace(/href=("|')((?!#|mailto:|tel:|javascript:)[^"']+)\\1/gi, (_, q, href) => {
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<link\b[^>]*>/gi, '')
+    .replace(/<img\b[^>]*>/gi, '<p>[image removed]</p>')
+    .replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, '<p>[video removed]</p>')
+    .replace(/<audio\b[^>]*>[\s\S]*?<\/audio>/gi, '<p>[audio removed]</p>')
+    .replace(/\s(?:src|srcset|poster)=("[^"]*"|'[^']*')/gi, '')
+    .replace(/<base\b[^>]*>/gi, '')
+    .replace(/href=("|')((?!#|mailto:|tel:|javascript:)[^"']+)\1/gi, (_, q, href) => {
       try { return `href=${q}/go?url=${encodeURIComponent(new URL(href, baseUrl).href)}${q}`; }
       catch { return `href=${q}#${q}`; }
     });
@@ -41,7 +41,7 @@ function isAllowedTarget(target) {
   if (!['http:', 'https:'].includes(target.protocol)) return false;
   const host = target.hostname.toLowerCase();
   if (host === 'localhost' || host.endsWith('.localhost') || host === '0.0.0.0' || host === '::1') return false;
-  if (/^(10\\.|127\\.|169\\.254\\.|192\\.168\\.|172\\.(1[6-9]|2\\d|3[01])\\.)/.test(host)) return false;
+  if (/^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return false;
   const allowed = process.env.ALLOWED_HOSTS?.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
   return !allowed?.length || allowed.some(x => host === x || host.endsWith(`.${x}`));
 }
