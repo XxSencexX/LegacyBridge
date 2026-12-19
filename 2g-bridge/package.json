@@ -1,0 +1,16 @@
+{
+  "name": "2g-bridge",
+  "version": "1.0.0",
+  "description": "A low-bandwidth web gateway for legacy 2G phones",
+  "type": "module",
+  "main": "gateway.js",
+  "scripts": {
+    "start": "node gateway.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
+
