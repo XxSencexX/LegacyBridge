@@ -57,6 +57,7 @@ async function fetchPage(rawUrl) {
       redirect: 'follow',
       headers: { 'User-Agent': USER_AGENT, 'Accept': 'text/html,text/plain;q=0.9,*/*;q=0.1', 'Accept-Encoding': 'gzip, deflate' }
     });
+    if (!isAllowedTarget(new URL(upstream.url))) throw new Error('Redirect target is not allowed');
     if (!upstream.ok) throw new Error(`Upstream returned ${upstream.status}`);
     const type = upstream.headers.get('content-type') || '';
     if (!type.includes('text/html') && !type.includes('text/plain')) throw new Error('Only HTML and text pages are supported');
